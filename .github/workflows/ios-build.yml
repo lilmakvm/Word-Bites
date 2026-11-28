@@ -34,10 +34,15 @@ jobs:
       - name: Sync iOS
         run: npx cap sync ios
 
+      - name: Install CocoaPods dependencies
+        run: |
+          cd ios/App
+          pod install
+
       - name: Build iOS Simulator app
         run: |
           xcodebuild \
-            -project ios/App/App.xcodeproj \
+            -workspace ios/App/App.xcworkspace \
             -scheme App \
             -sdk iphonesimulator \
             -configuration Debug \
@@ -51,4 +56,3 @@ jobs:
           name: word-bites-ios-simulator
           path: ${{ runner.temp }}/ios-build/Build/Products/Debug-iphonesimulator/App.app
           retention-days: 14
-          
